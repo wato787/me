@@ -8,7 +8,7 @@ const blogs = await getBlogs();
   <h2 id="posts-heading" class="sectionHeading">記事</h2>
   <div class="list">
     {blogs.map((blog) => (
-      <a href={`/blog/${blog.id}`} class="item">
+      <a href={`/blog/${blog.id}/`} class="item">
         <time datetime={blog.createdAt} class="date">{formatDateYmd(blog.createdAt).replaceAll('-', '.')}</time>
         <span class="title">{blog.title}</span>
       </a>

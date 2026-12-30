@@ -45,14 +45,14 @@ const groupedBlogs = groupBlogsByYear(blogs);
                         </div>
 
                         <div class="contentCol">
-                          <a href={`/blog/${blog.id}`} class="titleLink">
+                          <a href={`/blog/${blog.id}/`} class="titleLink">
                             <h2 class="articleTitle">{blog.title}</h2>
                           </a>
 
                           {blog.description && <p class="description">{blog.description}</p>}
 
                           <div class="readMoreWrap">
-                            <a href={`/blog/${blog.id}`} class="readMore mono-font">
+                            <a href={`/blog/${blog.id}/`} class="readMore mono-font">
                               読む
                             </a>
                           </div>

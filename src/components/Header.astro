@@ -6,7 +6,7 @@ const profile = await getProfile();
 <header class="header">
   <a href="/" class="brand">{profile.name}</a>
   <nav aria-label="メインナビゲーション">
-    <a href="/blog" class="navLink" aria-current={Astro.url.pathname.startsWith('/blog') ? 'page' : undefined}>記事</a>
+    <a href="/blog/" class="navLink" aria-current={Astro.url.pathname.startsWith('/blog') ? 'page' : undefined}>記事</a>
   </nav>
 </header>
 

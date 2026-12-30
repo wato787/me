@@ -33,7 +33,7 @@ const articleHtml = renderArticleHtml(post.content || post.description || '');
     <div class="container">
       <article class="article">
         <header class="header">
-          <a href="/blog" class="backLink mono-font">
+          <a href="/blog/" class="backLink mono-font">
             記事一覧に戻る
           </a>
 
@@ -46,7 +46,7 @@ const articleHtml = renderArticleHtml(post.content || post.description || '');
         <div class="articleBody" set:html={articleHtml}></div>
 
         <div class="footer">
-          <a href="/blog" class="footerLink mono-font">記事一覧に戻る</a>
+          <a href="/blog/" class="footerLink mono-font">記事一覧に戻る</a>
         </div>
       </article>
     </div>

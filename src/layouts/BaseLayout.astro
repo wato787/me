@@ -36,6 +36,7 @@ const ogImageUrl = new URL(imagePath, Astro.site).href;
     <link rel="alternate" type="application/rss+xml" title="wato787 の記事" href="/rss.xml" />
     {noindex ? <meta name="robots" content="noindex" /> : (
       <Fragment>
+        <link rel="canonical" href={pageUrl} />
         <meta property="og:title" content={ogTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content={articleId ? "article" : "website"} />
