@@ -7,13 +7,22 @@ interface Props {
   title?: string;
   description?: string;
   immersive?: boolean;
+  articleId?: string;
+  ogTitle?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'wato787 | Portfolio',
-  description = 'wato787のポートフォリオサイトです。',
+  description = '愛知のプロダクトエンジニア、wato787の個人サイト。作ったものや技術の話、犬との日々を紹介しています。',
   immersive = false,
+  articleId,
+  ogTitle = title,
+  noindex = false,
 } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imagePath = articleId ? `/og/${encodeURIComponent(articleId)}.png` : Astro.url.pathname === '/' ? '/og/site/home.png' : '/og/site/blog.png';
+const ogImageUrl = new URL(imagePath, Astro.site).href;
 ---
 
 <!doctype html>
@@ -24,6 +33,25 @@ const {
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" title="wato787 の記事" href="/rss.xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content={articleId ? "article" : "website"} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogTitle} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={ogTitle} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <meta name="twitter:image:alt" content={ogTitle} />
+        <meta name="twitter:description" content={description} />
+      </Fragment>
+    )}
     <slot name="head" />
   </head>
   <body>

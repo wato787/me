@@ -60,13 +60,12 @@ export interface Blog {
 }
 
 export async function getBlogs(): Promise<Blog[]> {
-  const data = await client.getList<Blog>({
+  return client.getAllContents<Blog>({
     endpoint: 'blogs',
     queries: {
       orders: '-createdAt',
     },
   });
-  return data.contents;
 }
 
 export async function getBlogById(id: string): Promise<Blog> {

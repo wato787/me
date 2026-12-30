@@ -96,7 +96,7 @@ export function layoutOgTitle(ctx: SKRSContext2D, title: string) {
   return { lines: visible, size, lineHeight };
 }
 
-export function renderOgImage(title: string, createdAt: string): Buffer {
+export function renderOgImage(title: string, createdAt?: string): Buffer {
   registerFonts();
   const canvas = createCanvas(OG_WIDTH, OG_HEIGHT);
   const ctx = canvas.getContext('2d');
@@ -122,7 +122,8 @@ export function renderOgImage(title: string, createdAt: string): Buffer {
   ctx.fillStyle = '#686864';
   ctx.font = `400 26px "${fontFamily(400)}"`;
   ctx.textAlign = 'right';
-  ctx.fillText(formatDateYmd(createdAt).replaceAll('-', '.'), OG_WIDTH - MARGIN, 585);
+  const label = createdAt ? formatDateYmd(createdAt).replaceAll('-', '.') : 'wato787.com';
+  ctx.fillText(label, OG_WIDTH - MARGIN, 585);
 
   return canvas.toBuffer('image/png');
 }

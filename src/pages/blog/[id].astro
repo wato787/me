@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articleDescription } from '../../lib/articleDescription';
 import { renderArticleHtml } from '../../lib/articleHtml';
 import { formatDateYmd } from '../../lib/date';
 import { getBlogById, getBlogs, type Blog } from '../../lib/microcms';
@@ -24,31 +25,10 @@ const post = {
   ...blog,
   date: formatDateYmd(blog.createdAt),
 };
-const description =
-  post.description ?? (post.content ? `${post.content.replace(/<[^>]*>/g, '').slice(0, 160)}...` : undefined);
 const articleHtml = renderArticleHtml(post.content || post.description || '');
-const articleUrl = new URL(Astro.url.pathname, Astro.site).href;
-const ogImageUrl = new URL(`/og/${encodeURIComponent(id as string)}.png`, Astro.site).href;
 ---
 
-<BaseLayout title={`${post.title ?? 'Blog'} | wato787`} description={description ?? 'wato787のブログ記事です。'}>
-  <Fragment slot="head">
-    <meta property="og:title" content={post.title} />
-    <meta property="og:description" content={description ?? 'wato787のブログ記事です。'} />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content={articleUrl} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={post.title} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={post.title} />
-    <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={post.title} />
-    <meta name="twitter:description" content={description ?? 'wato787のブログ記事です。'} />
-  </Fragment>
-
+<BaseLayout title={`${post.title} | wato787`} description={articleDescription(post)} articleId={post.id} ogTitle={post.title}>
   <div class="page">
     <div class="container">
       <article class="article">

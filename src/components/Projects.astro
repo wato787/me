@@ -1,0 +1,38 @@
+---
+const projects = [
+  { name: 'terraform-provider-microcms', description: 'microCMSのAPIスキーマをTerraformで管理するProvider' },
+  { name: 'microcms-cli', description: 'microCMSのAPIスキーマからTypeScriptの型を生成するCLI' },
+];
+---
+
+<section aria-labelledby="projects-heading">
+  <h2 id="projects-heading" class="sectionHeading">作ったもの</h2>
+  <ul>
+    {projects.map(({ name, description }) => (
+      <li>
+        <a class="textLink" href={`https://github.com/wato787/${name}`}>{name}</a>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section { margin-bottom: var(--section-gap); }
+  ul {
+    display: grid;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin-top: 0.2rem;
+    color: var(--color-text-subtle);
+    font-size: 0.9375rem;
+  }
+</style>
